@@ -73,7 +73,7 @@ namespace BasculaReader
         {
             _logger.LogInformation("Deteniendo servicio de lectura de báscula...");
 
-            await _basculaService.DetenerAsync();
+            await _basculaService.DetenerAsync(cancellationToken);
 
             await base.StopAsync(cancellationToken);
         }

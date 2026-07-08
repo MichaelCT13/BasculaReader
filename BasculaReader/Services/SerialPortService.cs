@@ -126,7 +126,7 @@ namespace BasculaReader.Services
                     ActualizarEstadoConectado();
 
                     _logger.LogInformation(
-                        "Puerto serial {Puerto} conectado correctamente.",
+                        $"Puerto serial {_options.Puerto} conectado correctamente.",
                         _options.Puerto);
 
                 }
@@ -135,7 +135,7 @@ namespace BasculaReader.Services
 
                     _logger.LogError(
                         ex,
-                        "El puerto {Puerto} está ocupado.",
+                        $"El puerto {_options.Puerto} está ocupado.",
                         _options.Puerto);
                 }
                 catch (IOException ex)
@@ -226,35 +226,51 @@ namespace BasculaReader.Services
             _logger.LogInformation(
                 "Iniciando lectura continua del indicador.");
 
-            try
+            while (!cancellationToken.IsCancellationRequested)
             {
-                while (!cancellationToken.IsCancellationRequested)
+                try
                 {
-                    try
-                    {
-                        string lectura = _serialPort.ReadLine();
+                    string lectura = _serialPort.ReadLine();
 
-                        if (string.IsNullOrWhiteSpace(lectura))
-                            continue;
-
-                        ProcesarLectura(lectura.Trim());
-                    }
-                    catch (TimeoutException)
+                    if (string.IsNullOrWhiteSpace(lectura))
                     {
-                        // Es normal cuando no llegan datos.
+                        continue;
                     }
 
-                    await Task.Delay(20, cancellationToken);
+                    ProcesarLectura(lectura.Trim());
                 }
+                catch (TimeoutException)
+                {
+                    // Es normal cuando no llegan datos.
+                }
+                catch (IOException ex)
+                {
+                    ActualizarEstadoDesconectado(
+                        "Se perdió la comunicación con el indicador.");
+
+                    _logger.LogError(
+                        ex,
+                        $"Se perdió la comunicación con el puerto {_options.Puerto}.",
+                        _options.Puerto);
+
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(
+                        ex,
+                        "Error durante la lectura del puerto serial.");
+                }
+
+                await Task.Delay(20, cancellationToken);
             }
-            finally
-            {
-                EstadoActual.Leyendo = false;
-            }
+
+            EstadoActual.Leyendo = false;
         }
 
         #endregion
 
+        
         #region Métodos privados
 
         /// <summary>
@@ -330,8 +346,11 @@ namespace BasculaReader.Services
         private void ProcesarLectura(string lectura)
         {
             _logger.LogInformation(
-                "Trama recibida: {Lectura}",
+                $"Trama recibida: {lectura}",
                 lectura);
+
+            // TODO:
+            // Parsear la trama cuando se tenga el indicador.
         }
 
         #endregion

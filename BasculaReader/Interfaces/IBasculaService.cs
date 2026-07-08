@@ -46,6 +46,6 @@ namespace BasculaReader.Interfaces
         /// <returns>
         /// Una tarea asincrónica que representa el proceso de detención del servicio.
         /// </returns>
-        Task DetenerAsync();
+        Task DetenerAsync(CancellationToken cancellationToken);
     }
 }

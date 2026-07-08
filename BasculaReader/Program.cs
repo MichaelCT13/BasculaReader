@@ -3,7 +3,6 @@
 using BasculaReader;
 using BasculaReader.Configuration;
 using BasculaReader.Interfaces;
-using BasculaReader.Models;
 using BasculaReader.Services;
 
 var builder = Host.CreateApplicationBuilder(args);

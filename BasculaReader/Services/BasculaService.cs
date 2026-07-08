@@ -1,7 +1,7 @@
 ﻿using BasculaReader.Interfaces;
+using BasculaReader.Models;
 
-
-namespace BasculaReader.Models
+namespace BasculaReader.Services
 {
     /*
     ========================================================================================================
@@ -38,23 +38,48 @@ namespace BasculaReader.Models
         }
 
         /// <summary>
-        /// Inicia el servicio de comunicación con la báscula.
+        /// Inicia el servicio de comunicación con la báscula despues de conectarse.
         /// </summary>
         /// <param name="cancellationToken">
         /// Token utilizado para cancelar la operación.
         /// </param>
         public async Task IniciarAsync(CancellationToken cancellationToken)
         {
-            await _serialPortService.ConectarAsync(cancellationToken);
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                try
+                {
+                    if (!_serialPortService.EstaConectado)
+                    {
+                        await _serialPortService.ConectarAsync(cancellationToken);
+                    }
+
+                    if (_serialPortService.EstaConectado)
+                    {
+                        await _serialPortService.IniciarLecturaAsync(cancellationToken);
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch (Exception)
+                {
+                    // Los errores ya son registrados por SerialPortService.
+                }
+
+                // Espera antes de intentar reconectar.
+                await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
+            }
         }
 
         /// <summary>
         /// Finaliza la comunicación con la báscula
         /// liberando los recursos utilizados.
         /// </summary>
-        public async Task DetenerAsync()
+        public async Task DetenerAsync(CancellationToken cancellationToken)
         {
-            await _serialPortService.DesconectarAsync();
+            await _serialPortService.DesconectarAsync(cancellationToken);
         }
     }
 }

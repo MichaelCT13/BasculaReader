@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BasculaReader")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8e57e751972294ec03f4ba68fe7fb7b2ad04ddf0")]
 [assembly: System.Reflection.AssemblyProductAttribute("BasculaReader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BasculaReader")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
