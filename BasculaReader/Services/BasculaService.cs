@@ -1,5 +1,7 @@
 ﻿using BasculaReader.Interfaces;
 using BasculaReader.Models;
+using BasculaReader.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace BasculaReader.Services
 {
@@ -14,6 +16,9 @@ namespace BasculaReader.Services
     public class BasculaService : IBasculaService
     {
         private readonly ISerialPortService _serialPortService;
+        private readonly ILogger<BasculaService> _logger;
+
+        private readonly BasculaOptions _options;
 
         /// <summary>
         /// Obtiene la información más reciente de la báscula.
@@ -32,9 +37,11 @@ namespace BasculaReader.Services
         /// Servicio encargado de administrar la comunicación con el puerto serial
         /// del indicador de báscula.
         /// </param>
-        public BasculaService(ISerialPortService serialPortService)
+        public BasculaService(ISerialPortService serialPortService, ILogger<BasculaService> logger, IOptions<BasculaOptions> options)
         {
             _serialPortService = serialPortService;
+            _logger = logger;
+            _options = options.Value;
         }
 
         /// <summary>
@@ -51,11 +58,13 @@ namespace BasculaReader.Services
                 {
                     if (!_serialPortService.EstaConectado)
                     {
+                        _logger.LogInformation("Intentando conectar con el indicador...");
                         await _serialPortService.ConectarAsync(cancellationToken);
                     }
 
                     if (_serialPortService.EstaConectado)
                     {
+                        _logger.LogInformation("Iniciando lectura del indicador...");
                         await _serialPortService.IniciarLecturaAsync(cancellationToken);
                     }
                 }
@@ -63,13 +72,29 @@ namespace BasculaReader.Services
                 {
                     break;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    // Los errores ya son registrados por SerialPortService.
+                    _logger.LogError(
+                           ex,
+                           "Ocurrió un error en el servicio de comunicación con la báscula.");
+                }
+
+                _logger.LogInformation(
+                            "Reintentando conexión en {Segundos} segundos...",
+                            _options.ReconnectIntervalSeconds);
+
+                if (!_options.AutoReconnect)
+                {
+                    _logger.LogInformation(
+                        "La reconexión automática se encuentra deshabilitada.");
+
+                    break;
                 }
 
                 // Espera antes de intentar reconectar.
-                await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
+                await Task.Delay(
+                        TimeSpan.FromSeconds(_options.ReconnectIntervalSeconds),
+                        cancellationToken);
             }
         }
 

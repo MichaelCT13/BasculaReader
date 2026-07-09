@@ -49,11 +49,6 @@ namespace BasculaReader
             _logger.LogInformation("Iniciando servicio de lectura de báscula...");
 
             await _basculaService.IniciarAsync(stoppingToken);
-
-            while (!stoppingToken.IsCancellationRequested)
-            {
-                await Task.Delay(1000, stoppingToken);
-            }
         }
 
 

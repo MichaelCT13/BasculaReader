@@ -99,6 +99,8 @@ namespace BasculaReader.Services
         /// Una tarea asincrónica que representa el proceso de conexión.
         /// </returns>
         public Task ConectarAsync(CancellationToken cancellationToken) {
+            cancellationToken.ThrowIfCancellationRequested();
+
 
             lock (_lock)
             {
@@ -106,14 +108,14 @@ namespace BasculaReader.Services
                 {
                     if (EstaConectado)
                     {
-                        _logger.LogInformation($"El puerto serial {_options.Puerto} ya se encuentra abierto", _options.Puerto);
+                        _logger.LogInformation("El puerto serial {Puerto} ya se encuentra abierto", _options.Puerto);
                         return Task.CompletedTask;
                     }
                     if (!ExistePuerto()) {
-                        ActualizarEstadoDesconectado($"El puerto {_options.Puerto} no existe.");
+                        ActualizarEstadoDesconectado("El puerto {Puerto} no existe.");
 
                         _logger.LogWarning(
-                            $"No se encontró el puerto serial {_options.Puerto}.",
+                            "No se encontró el puerto serial {Puerto}.",
                             _options.Puerto);
 
                         return Task.CompletedTask;
@@ -126,20 +128,26 @@ namespace BasculaReader.Services
                     ActualizarEstadoConectado();
 
                     _logger.LogInformation(
-                        $"Puerto serial {_options.Puerto} conectado correctamente.",
+                        "Puerto serial {Puerto} conectado correctamente.",
                         _options.Puerto);
 
                 }
-                catch (UnauthorizedAccessException ex) { 
+                catch (UnauthorizedAccessException ex) {
+                    _serialPort?.Dispose();
+                    _serialPort = null;
+
                     ActualizarEstadoDesconectado("El puerto serial está siendo utilizado por otra aplicación.");
 
                     _logger.LogError(
                         ex,
-                        $"El puerto {_options.Puerto} está ocupado.",
+                        "El puerto {Puerto} está ocupado.",
                         _options.Puerto);
                 }
                 catch (IOException ex)
                 {
+                    _serialPort?.Dispose();
+                    _serialPort = null;
+
                     ActualizarEstadoDesconectado(
                         "Ocurrió un error de entrada o salida durante la comunicación.");
 
@@ -148,6 +156,9 @@ namespace BasculaReader.Services
                 }
                 catch (Exception ex)
                 {
+                    _serialPort?.Dispose();
+                    _serialPort = null;
+
                     ActualizarEstadoDesconectado(ex.Message);
 
                     _logger.LogError(
@@ -192,14 +203,14 @@ namespace BasculaReader.Services
                     ActualizarEstadoDesconectado("Puerto serial desconectado.");
 
                     _logger.LogInformation(
-                        $"Puerto serial {_options.Puerto} desconectado correctamente.",
+                        "Puerto serial {Puerto} desconectado correctamente.",
                         _options.Puerto);
                 }
                 catch (Exception ex)
                 {
                     _logger.LogError(
                         ex,
-                        $"Ocurrió un error al desconectar el puerto serial {_options.Puerto}.",
+                        "Ocurrió un error al desconectar el puerto serial {Puerto}.",
                         _options.Puerto);
                 }
 
@@ -250,8 +261,10 @@ namespace BasculaReader.Services
 
                     _logger.LogError(
                         ex,
-                        $"Se perdió la comunicación con el puerto {_options.Puerto}.",
+                        "Se perdió la comunicación con el puerto {Puerto}.",
                         _options.Puerto);
+
+                    await DesconectarAsync(cancellationToken);
 
                     break;
                 }
@@ -285,7 +298,7 @@ namespace BasculaReader.Services
 
             if (!existe)
             {
-                _logger.LogWarning($"El puerto serial {_options.Puerto} no fue encontrado.", _options.Puerto);
+                _logger.LogWarning("El puerto serial {Puerto} no fue encontrado.", _options.Puerto);
             }
 
             return existe;
@@ -326,6 +339,7 @@ namespace BasculaReader.Services
             InformacionActual.Puerto = _options.Puerto;
             InformacionActual.Marca = _options.Marca;
             InformacionActual.Modelo = _options.Modelo;
+            InformacionActual.Conectada = true;
         }
 
         /// <summary>
@@ -341,16 +355,37 @@ namespace BasculaReader.Services
             EstadoActual.PuertoAbierto = false;
             EstadoActual.Leyendo = false;
             EstadoActual.Mensaje = mensaje;
+            InformacionActual.Conectada = false;
         }
 
+        /// <summary>
+        /// Procesa una lectura recibida desde el indicador.
+        /// </summary>
+        /// <param name="lectura">
+        /// Trama recibida desde el puerto serial.
+        /// </param>
         private void ProcesarLectura(string lectura)
         {
+            InformacionActual.UltimaLectura = DateTime.Now;
+            InformacionActual.Conectada = true;
+
+
             _logger.LogInformation(
-                $"Trama recibida: {lectura}",
+                "Trama recibida: {lectura}",
                 lectura);
 
+            
             // TODO:
             // Parsear la trama cuando se tenga el indicador.
+
+            // TODO:
+            // Actualizar InformacionActual.Peso
+
+            // TODO:
+            // Actualizar InformacionActual.Estable
+
+            // TODO:
+            // Disparar el evento PesoActualizado
         }
 
         #endregion
