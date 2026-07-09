@@ -3,24 +3,8 @@
   "WorkspaceRootPath": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\services\\basculaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\services\\basculaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\services\\serialportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\services\\serialportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\interfaces\\iserialportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\interfaces\\iserialportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\services\\basculaworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\services\\basculaworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\interfaces\\ibasculaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\interfaces\\ibasculaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|c:\\paradox\\fisfiber\\lectorbascula\\basculareader\\basculareader\\exceptions\\basculaexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0690CD0D-0B70-663D-B264-A8BCE4660ED1}|BasculaReader\\BasculaReader.csproj|solutionrelative:basculareader\\exceptions\\basculaexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,47 +14,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 9,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SerialPortService.cs",
-              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\SerialPortService.cs",
-              "RelativeDocumentMoniker": "BasculaReader\\Services\\SerialPortService.cs",
-              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\SerialPortService.cs",
-              "RelativeToolTip": "BasculaReader\\Services\\SerialPortService.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAQwBEBAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T22:43:02.939Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ISerialPortService.cs",
-              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Interfaces\\ISerialPortService.cs",
-              "RelativeDocumentMoniker": "BasculaReader\\Interfaces\\ISerialPortService.cs",
-              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Interfaces\\ISerialPortService.cs",
-              "RelativeToolTip": "BasculaReader\\Interfaces\\ISerialPortService.cs",
-              "ViewState": "AgIAADsAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T21:45:12.677Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "IBasculaService.cs",
-              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Interfaces\\IBasculaService.cs",
-              "RelativeDocumentMoniker": "BasculaReader\\Interfaces\\IBasculaService.cs",
-              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Interfaces\\IBasculaService.cs",
-              "RelativeToolTip": "BasculaReader\\Interfaces\\IBasculaService.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAIA0wDAAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T21:22:52.956Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
@@ -109,28 +54,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "BasculaWorker.cs",
-              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\BasculaWorker.cs",
-              "RelativeDocumentMoniker": "BasculaReader\\Services\\BasculaWorker.cs",
-              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\BasculaWorker.cs",
-              "RelativeToolTip": "BasculaReader\\Services\\BasculaWorker.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAowEsAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T21:22:38.337Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "BasculaService.cs",
-              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\BasculaService.cs",
-              "RelativeDocumentMoniker": "BasculaReader\\Services\\BasculaService.cs",
-              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Services\\BasculaService.cs",
-              "RelativeToolTip": "BasculaReader\\Services\\BasculaService.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAYwE4AAAAWAAAAAAAAAA==",
+              "Title": "BasculaException.cs",
+              "DocumentMoniker": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Exceptions\\BasculaException.cs",
+              "RelativeDocumentMoniker": "BasculaReader\\Exceptions\\BasculaException.cs",
+              "ToolTip": "C:\\Paradox\\FISFIBER\\LECTORBASCULA\\BasculaReader\\BasculaReader\\Exceptions\\BasculaException.cs",
+              "RelativeToolTip": "BasculaReader\\Exceptions\\BasculaException.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowDEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T21:20:42.084Z",
+              "WhenOpened": "2026-07-09T19:00:38.897Z",
               "EditorCaption": ""
             }
           ]
